@@ -1,0 +1,112 @@
+/* --- RESET SIMPLE --- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4ff; /* bleu très clair pour le fond */
+}
+
+/* --- COULEURS --- */
+:root {
+  --bleu-roi: #0033cc;
+  --bleu-foncé: #002699;
+  --blanc: #ffffff;
+  --gris-texte: #444;
+}
+
+/* --- GRILLE PRINCIPALE --- */
+.cv-grid {
+  max-width: 1000px;
+  margin: 30px auto;
+  background: var(--blanc);
+  padding: 30px;
+  display: grid;
+
+  grid-template-columns: 280px 1fr;
+  grid-template-areas:
+    "photo header"
+    "sidebar main";
+
+  gap: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- ZONES DE LA GRILLE --- */
+.photo {
+  grid-area: photo;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--bleu-roi);
+  margin: 0 auto;
+  border: 5px solid var(--bleu-roi);
+}
+
+.header {
+  grid-area: header;
+  color: var(--bleu-foncé);
+}
+
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* --- TITRES --- */
+.sidebar h2,
+.main h2 {
+  font-size: 1.2rem;
+  border-bottom: 3px solid var(--bleu-roi);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: var(--bleu-roi);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--bleu-roi);
+}
+
+.header h2 {
+  margin: 5px 0 15px;
+  font-size: 1.2rem;
+  color: var(--bleu-foncé);
+}
+
+/* --- TEXTE --- */
+p, li {
+  color: var(--gris-texte);
+  line-height: 1.5;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .cv-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "header"
+      "sidebar"
+      "main";
+  }
+
+  .photo {
+    margin-bottom: 20px;
+  }
+}
+
+
